@@ -15,14 +15,25 @@ if (path === "/" || path === "/login") {
       <input data-test-id="email-input" type="email" placeholder="Email" />
       <input data-test-id="password-input" type="password" placeholder="Password" />
       <button data-test-id="login-button" type="submit">Login</button>
+      <p id="login-error" style="color: #dc3545; margin-top: 10px; display: none;">Invalid email. Use test@example.com</p>
     </form>
   `;
 
   const form = document.querySelector('[data-test-id="login-form"]');
+  const emailInput = document.querySelector('[data-test-id="email-input"]');
+  const errorMsg = document.getElementById("login-error");
 
   form.addEventListener("submit", (e) => {
-    e.preventDefault(); // ✅ STOP form submission
-    window.location.href = "/dashboard"; // ✅ manual navigation
+    e.preventDefault();
+    
+    const email = emailInput.value.trim();
+    
+    // Only allow test@example.com (password not validated per spec)
+    if (email === "test@example.com") {
+      window.location.href = "/dashboard";
+    } else {
+      errorMsg.style.display = "block";
+    }
   });
 }
 
