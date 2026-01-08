@@ -25,10 +25,8 @@ if (path === "/" || path === "/login") {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    
     const email = emailInput.value.trim();
     
-    // Only allow test@example.com (password not validated per spec)
     if (email === "test@example.com") {
       window.location.href = "/dashboard";
     } else {
