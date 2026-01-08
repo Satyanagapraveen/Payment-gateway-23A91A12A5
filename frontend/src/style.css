@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #333;
+}
+
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* =============== LOGIN PAGE =============== */
+[data-test-id="login-form"] {
+  background: white;
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  max-width: 360px;
+  margin: 60px auto;
+}
+
+[data-test-id="login-form"] input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+[data-test-id="login-form"] input:focus {
+  outline: none;
+  border-color: #0066cc;
+}
+
+[data-test-id="login-form"] button {
+  width: 100%;
+  padding: 12px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+[data-test-id="login-form"] button:hover {
+  background: #0052a3;
+}
+
+/* =============== DASHBOARD =============== */
+[data-test-id="dashboard"] {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+/* API Credentials */
+[data-test-id="api-credentials"] {
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  border: 1px solid #eee;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+[data-test-id="api-credentials"] > div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+[data-test-id="api-credentials"] > div:last-child {
+  margin-bottom: 0;
+}
+
+[data-test-id="api-credentials"] label {
+  width: 80px;
+  font-size: 13px;
+  color: #666;
+}
+
+[data-test-id="api-credentials"] span {
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+/* Stats */
+[data-test-id="stats-container"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+[data-test-id="stats-container"] > div {
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid #eee;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+[data-test-id="total-transactions"],
+[data-test-id="total-amount"],
+[data-test-id="success-rate"] {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Links */
+[data-test-id="dashboard"] > a,
+.back-btn {
+  display: inline-block;
+  color: #0066cc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+[data-test-id="dashboard"] > a:hover,
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+/* =============== TRANSACTIONS PAGE =============== */
+.transactions-page {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.transactions-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+[data-test-id="transactions-table"] {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+[data-test-id="transactions-table"] th {
+  text-align: left;
+  padding: 12px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #eee;
+}
+
+[data-test-id="transactions-table"] td {
+  padding: 12px 8px;
+  font-size: 13px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+[data-test-id="transactions-table"] tbody tr:hover {
+  background: #fafafa;
+}
+
+[data-test-id="payment-id"],
+[data-test-id="order-id"] {
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: 12px;
+  color: #666;
+}
+
+[data-test-id="amount"] {
+  font-weight: 500;
+}
+
+[data-test-id="method"] {
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #666;
+}
+
+[data-test-id="status"] {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+[data-test-id="created-at"] {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  [data-test-id="stats-container"] {
+    grid-template-columns: 1fr;
+  }
+  
+  [data-test-id="transactions-table"] th,
+  [data-test-id="transactions-table"] td {
+    padding: 10px 4px;
+    font-size: 12px;
+  }
+}
