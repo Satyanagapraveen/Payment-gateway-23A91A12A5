@@ -1,0 +1,263 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f0f0f0;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-test-id="checkout-container"] {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+h2 {
+  margin-bottom: 16px;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Order Summary */
+[data-test-id="order-summary"] {
+  background: #f9f9f9;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid #eee;
+}
+
+[data-test-id="order-summary"] div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+[data-test-id="order-summary"] div:first-of-type {
+  margin-top: 12px;
+}
+
+[data-test-id="order-amount"] {
+  font-size: 24px !important;
+  font-weight: 600;
+  color: #2d6a4f !important;
+}
+
+[data-test-id="order-id"] {
+  font-family: monospace;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Payment Methods */
+[data-test-id="payment-methods"] {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+[data-test-id="payment-methods"] button {
+  flex: 1;
+  padding: 12px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+[data-test-id="payment-methods"] button:hover {
+  border-color: #999;
+  background: #f9f9f9;
+}
+
+[data-test-id="payment-methods"] button:focus {
+  outline: none;
+  border-color: #666;
+}
+
+/* Forms */
+form {
+  margin-bottom: 12px;
+}
+
+form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #999;
+}
+
+form input::placeholder {
+  color: #999;
+}
+
+form button[data-test-id="pay-button"] {
+  width: 100%;
+  padding: 12px;
+  background: #2d6a4f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+form button[data-test-id="pay-button"]:hover {
+  background: #245c43;
+}
+
+/* Card form layout */
+[data-test-id="card-form"] [data-test-id="expiry-input"],
+[data-test-id="card-form"] [data-test-id="cvv-input"] {
+  width: calc(50% - 5px);
+  display: inline-block;
+}
+
+[data-test-id="card-form"] [data-test-id="cvv-input"] {
+  margin-left: 10px;
+}
+
+/* Processing State */
+[data-test-id="processing-state"] {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+[data-test-id="processing-state"]::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #ddd;
+  border-top-color: #666;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+[data-test-id="processing-message"] {
+  display: block;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Success State */
+[data-test-id="success-state"] {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+[data-test-id="success-state"]::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: #d4edda;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  position: relative;
+}
+
+[data-test-id="success-state"]::after {
+  content: '✓';
+  position: absolute;
+  color: #155724;
+  font-size: 20px;
+}
+
+[data-test-id="success-state"] h2 {
+  color: #155724;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+[data-test-id="success-state"] [data-test-id="payment-id"] {
+  display: block;
+  font-family: monospace;
+  font-size: 12px;
+  color: #666;
+  margin: 12px 0;
+}
+
+[data-test-id="success-message"] {
+  display: block;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Error State */
+[data-test-id="error-state"] {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+[data-test-id="error-state"] h2 {
+  color: #721c24;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+[data-test-id="error-message"] {
+  display: block;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+[data-test-id="retry-button"] {
+  padding: 10px 24px;
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+[data-test-id="retry-button"]:hover {
+  background: #c82333;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  [data-test-id="checkout-container"] {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  [data-test-id="card-form"] [data-test-id="expiry-input"],
+  [data-test-id="card-form"] [data-test-id="cvv-input"] {
+    width: 100%;
+    margin-left: 0;
+  }
+}
